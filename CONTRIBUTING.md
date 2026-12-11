@@ -1,45 +1,55 @@
 # Contributing
 
-Thanks for taking the time to contribute to cron-translate!
+Thanks for taking the time to contribute!
 
-## Development setup
+## Getting started
 
-You need Python 3.10+ and `make`.
+1. Fork and clone the repo.
+1. Install pre-commit hooks: `pre-commit install` (see `.pre-commit-config.yaml`).
+1. Create a branch: `git checkout -b feat/short-description`.
 
-```sh
-make setup   # install git hooks (gitleaks) and pre-commit
-make dev     # editable install with dev dependencies (pytest, ruff, build)
-make lint    # ruff check .
-make test    # pytest
-```
+## Making changes
 
-By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Keep changes focused; one logical change per PR.
+- Update `docs/` and `examples/` when behavior changes.
+- Ensure CI (`code-quality` + `security`) passes.
+
+Don't edit `CHANGELOG.md` by hand — it's generated from commit messages by
+release-please (see [Releases](#releases)).
 
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`,
-`fix:`, `docs:`, `chore:`, etc. This drives the version bump (`fix:` → patch,
-`feat:` → minor, `feat!:`/`BREAKING CHANGE:` → major) and the changelog.
-
-## Pull requests
-
-1. Fork and create a topic branch.
-1. Make your change, keeping the existing style; add or update tests.
-1. Make sure `make lint` and `make test` pass locally.
-1. Open a PR with a clear description of the problem and the solution.
-
-Don't edit `CHANGELOG.md` by hand — it's generated from commit messages by
-release-please.
+`fix:`, `docs:`, `chore:`, etc. This keeps history readable and drives the
+version bump: `fix:` → patch, `feat:` → minor, `feat!:` or a
+`BREAKING CHANGE:` footer → major.
 
 ## Releases
 
-Releases are automated by [release-please](.github/workflows/release.yml).
-Merging `feat:`/`fix:` PRs into `main` doesn't release; release-please keeps an
-open "chore: release X.Y.Z" PR with the next version bump and changelog.
-Merging **that** PR tags `vX.Y.Z`, publishes the GitHub Release, builds the
-package, and (when enabled) publishes to PyPI.
+Releases are automated by [release-please](.github/workflows/release.yml);
+you don't tag or edit the changelog manually.
 
-## License
+1. Merge `feat:`/`fix:` PRs into `main` as normal — **no tag is created**.
+1. release-please keeps an open **release PR** ("chore: release X.Y.Z"),
+   recalculating the next version and changelog on every merge.
+1. When you're ready to ship, **merge the release PR** — that (and only that)
+   creates the `vX.Y.Z` tag and the GitHub Release.
 
-By contributing you agree that your contributions are licensed under the
-Apache License 2.0 (see `LICENSE`).
+So `main` is not released per-commit: changes accumulate into the release PR,
+and merging it is the deliberate release step.
+
+The workflow runs release-please twice, and the order matters. The release is
+cut as a *draft* (`"draft": true` in `release-please-config.json`) — the only
+way to attach assets, since releases are immutable — and a draft has no tag
+until it is published, so computing the next release PR in the same invocation
+leaves release-please with no anchor: it walks the whole history and opens a PR
+re-releasing everything. Phase 1 (`release-please`) cuts
+the release, the jobs in between attach assets and publish the draft, and phase
+2 (`release-pr`) computes the next release PR once the tag exists.
+
+## Pull requests
+
+Fill out the PR template, link related issues, and request review. Be kind. By
+participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Contributions are licensed under the [Apache 2.0](LICENSE) license.
