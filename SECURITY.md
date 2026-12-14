@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-cron-translate` receives security fixes.
+Only the latest release of `cron-translate` receives security fixes.
 
 ## Reporting a vulnerability
 
